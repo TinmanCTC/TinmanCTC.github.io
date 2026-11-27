@@ -1,10 +1,10 @@
 ---
-permalink: /DM_IG/Javascript/Interface/UI.js
+permalink: /DM_IG/Javascript/Interface/Builders/UI.js
 title: "Data Miner Idle Game"
 layout: page
 ---
 /**
- * ../Interface/UI.js
+ * ../Interface/Builders/UI.js
  * Use components.js for large UI elements with complicated code or fancy bits
  * Use UpgradePanels style element addition for all others
  * 
