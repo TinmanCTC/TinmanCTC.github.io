@@ -20,6 +20,12 @@ import { INTERFACE_DEFS } from "/DM_IG/Javascript/Interface/Components.js";
 import { BLDG_IDS, BLDG_DEFS } from "/DM_IG/Javascript/Data/Buildings.js";
 import { BROKERS_ID } from "/DM_IG/Javascript/Data/Brokers.js";
 
+
+/* EXPORT OBJECT GAMESTATE
+*
+*
+*/
+
 export const gameState = {
 	bits: 0,
 	lifetimeBits: 0,

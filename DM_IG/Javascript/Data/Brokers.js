@@ -32,7 +32,7 @@ export const BROKERS_DEFS = [
 			clickInterval: 5000,
 			bonus: 0,
 			growthRate: 1.0,
-			growthFactor: "multiplicative",
+			growthFactor: "multiplicative"
 		},
 		unlock: {
 			resource: "bits",
@@ -64,7 +64,7 @@ export const BROKERS_DEFS = [
 			clickInterval: 5000,
 			bonus: 0,
 			growthRate: 1.0,
-			growthFactor: "multiplicative",
+			growthFactor: "multiplicative"
 		},
 		unlock: {
 			resource: "bits",

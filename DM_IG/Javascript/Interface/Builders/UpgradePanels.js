@@ -57,7 +57,7 @@ export function initBldgUpgrPnl() {
 	document.getElementById("upgr-list").style.display = "grid";
 	document.getElementById("upgr-list").style.gridTemplateColumns = "1fr 1fr 1fr 1fr";
 	
-	// Add Upgrade Button Listeners 
+	// Add Upgrade Button Listeners - MOVE TO SUBSYSTEMS/UPGRADES.JS
 	document.getElementById("upgr-list").addEventListener("click", 
 	e => {
 		if (e.target.matches(".bldg-upgr-btn")) {

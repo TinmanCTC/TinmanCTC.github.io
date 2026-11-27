@@ -27,7 +27,7 @@ layout: page
 
 */
 
-export const BLDG_IDS = {
+export const BLDG_IDS = {		// DEPRECATED
 		PUNCHCARD: 0,
 		DESKTOP: 1,
 		CUBICLE: 2,
@@ -119,7 +119,7 @@ export const BLDG_DEFS = [
 			buyBtnID: "store-pnch-buy",
 			sellBtnID: "store-pnch-sell",
 			qtyPnlID: "store-pnchcrd-qty",
-			shopID: "store-pnch-row",
+			storeID: "store-pnch-row",
 			shopPnlID: "store-pnchcrd-lbl",
 			costPnlID: "store-pnchcrd-cst",
 			shopDescriptor: "Punchcard Machine [Cost: ",

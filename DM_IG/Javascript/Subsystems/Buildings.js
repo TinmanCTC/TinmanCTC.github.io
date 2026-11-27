@@ -58,10 +58,24 @@ export class BuildingManager {
 		const amt = this.getOutput(id);
 		const cooldown = this.getClickInterval(id);
 		
-		this.disableBuilding(id);
-		setTimeout(() => this.enableBuilding(id), cooldown);
+		this.buildings[id].i = true;
+		emitEvent("buildingClicked", { 
+			buildingID: id,
+			countdown: cooldown,		// obsolete?
+			output: amt					// obsolete?
+		});
+		//emitEvent("buildingClicked", data => { stats.totalClicks++ });
 		
-		switch (id) {
+		this.produce(id);
+		building.clickCooldown = building.clickInterval;
+	}
+	
+	produce(id) {
+		let retVal = 0;
+		const amt = this.getOutput(id);
+		const cooldown = this.getClickInterval(id);
+		
+		switch (id){
 			case BLDG_IDS.PUNCHCARD:
 				
 			case BLDG_IDS.DESKTOP:
@@ -73,12 +87,36 @@ export class BuildingManager {
 				break;
 			case BLDG_IDS.CHEAP_GEN:
 				resourceManager.addPowerGen(amt);
+				emitEvent("powerBoosted", { 
+						buildingID: id,
+						countdown: cooldown,
+						output: amt
+					});
+				// move to UIManager
 				setTimeout(() => resourceManager.subPowerGen(amt), cooldown);
 				break;
 		}
+	}
+	
+	update() {
+		for (const building of buildingInstances) { 
+			this.updateBuilding(building);
+		}
+	}
+	
+	updateBuilding(building) {
+		if (building.quantity <= 0) { return; }
 		
+		building.productionCooldown--;
+		if (building.clickCooldown > 0) { building.clickCooldown--; }
 		
-		//emitEvent("buildingClicked", data => { stats.totalClicks++ });
+		if (building.managed && building.productionCooldown <= 0) {
+			this.produce(building.id);
+		}
+
+		if (building.clickCooldown <= 0) {
+			enableBuilding(building.id);
+		}
 	}
 	
 	modValue(attr, data) {
@@ -193,14 +231,15 @@ export class BuildingManager {
 		return retVal;
 	}
 	
+	// MOVE TO UIMANAGER
 	enableBuilding(id) {
 		buildingInstances[id].isClicked = false;
-		document.getElementById(buildingInstances[id].ui.elementID).disabled = false;
+		uiManager.setFlag("production", id);
 	}
 	
 	disableBuilding(id) {
 		buildingInstances[id].isClicked = true;
-		document.getElementById(buildingInstances[id].ui.elementID).disabled = true;
+		uiManager.setFlag("production", id);
 	}
 	
 	buyBuilding(id, amt) {

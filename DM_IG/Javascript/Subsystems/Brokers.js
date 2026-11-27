@@ -12,6 +12,7 @@ layout: page
 import { gameState } from "/DM_IG/Javascript/Engine/stateManager.js";
 import { eventFeed } from "/DM_IG/Javascript/Engine/eventManager.js";
 import { resourceManager } from "/DM_IG/Javascript/Subsystems/Resources.js";
+import { uiManager } " from "/DM_IG/Javascript/Interface/uiManager.js";
 import { BROKERS_DEFS } from "/DM_IG/Javascript/Data/Brokers.js";
 
 export const brokerInstances = [];
@@ -28,6 +29,7 @@ export class BrokerManager {
 		let newBrkr = {
 			id: this.brokers[loc].id,
 			name: this.brokers[loc].name,
+			clicked: false,
 			level: 1,
 			resource: this.brokers[loc].resource,
 			description: this.brokers[loc].description,
@@ -40,16 +42,30 @@ export class BrokerManager {
 			tags: this.brokers[loc].tags
 		};
 		brokerInstances.push(newBrkr);
-	}	
+	}
+	
+	getOutput(id) {
+		let currBits = resourceManager.getBits():
+		let retVal = (brokerInstances[id].production.multiplier * currBits) + brokerInstances[id].production.bonus;
+		
+		return retVal;
+	}
 	
 	sellBits(id) {
-		var amt = (brokerInstances[id].production.multiplier * gameState.bits) + brokerInstances[id].production.bonus;
-		var btn = document.getElementById(brokerInstances[id].ui.elementID);
+		let amt = getOutput(id);
+		let currBits = resourceManager.getBits();
+		
 		
 		resourceManager.addMoney(amt);
-		resourceManager.subBits(gameState.bits);
+		resourceManager.subBits(currBits);
 		
+		this.brokers[id].clicked = true;
+		uiManager.setFlag("brokers", id);
+		
+		//MOVE TO UIMANAGER
+		let btn = uiManager.brkrs[id].btnID;
 		btn.disabled = true;
+		// REPLACE WITH TICK FUNCTION
 		setTimeout(function() { btn.disabled = false; }, brokerInstances[id].production.clickInterval);
 	}
 }
