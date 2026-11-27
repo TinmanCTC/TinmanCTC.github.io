@@ -45,7 +45,7 @@ export class BrokerManager {
 	}
 	
 	getOutput(id) {
-		let currBits = resourceManager.getBits():
+		let currBits = resourceManager.getBits();
 		let retVal = (brokerInstances[id].production.multiplier * currBits) + brokerInstances[id].production.bonus;
 		
 		return retVal;
