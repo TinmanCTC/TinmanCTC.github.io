@@ -1,5 +1,5 @@
 ---
-permalink: /DM_IG/Javascript/Interface/UpgradePanels.js
+permalink: /DM_IG/Javascript/Interface/Builders/ManagerPanels.js
 title: "Data Miner Idle Game"
 layout: page
 ---

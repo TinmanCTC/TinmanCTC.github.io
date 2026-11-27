@@ -1,10 +1,10 @@
 ---
-permalink: /DM_IG/Javascript/Interface/UpgradePanels.js
+permalink: /DM_IG/Javascript/Interface/Builders/UpgradePanels.js
 title: "Data Miner Idle Game"
 layout: page
 ---
 /**
- * ../Interface/UpgradePanels.js
+ * ../Interface/Builders/UpgradePanels.js
  * 
  * 
  */
