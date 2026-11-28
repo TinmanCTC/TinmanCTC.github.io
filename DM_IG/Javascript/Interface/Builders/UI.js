@@ -18,6 +18,7 @@ import { buildingInstances, buildingManager } from "/DM_IG/Javascript/Subsystems
 import { BLDG_IDS, BLDG_DEFS } from "/DM_IG/Javascript/Data/Buildings.js";
 import { INTERFACE_DEFS, INTERFACE_ID } from "/DM_IG/Javascript/Interface/Components.js";
 import { initBldgUpgrPnl, createBldgUpgrPnl, createBldgUpgrRow, addBldgUpgrPnl } from "/DM_IG/Javascript/Interface/Builders/UpgradePanels.js";
+import { uiManager } from "/DM_IG/Javascript/Interface/uiManager.js";
 import { UPGR_DEFS } from "/DM_IG/Javascript/Data/Upgrades.js";
 import { resourceManager } from "/DM_IG/Javascript/Subsystems/Resources.js";
 
