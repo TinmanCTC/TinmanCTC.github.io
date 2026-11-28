@@ -17,7 +17,7 @@ import { BROKERS_ID } from "/DM_IG/Javascript/Data/Brokers.js";
 import { buildingInstances, buildingManager } from "/DM_IG/Javascript/Subsystems/Buildings.js";
 import { BLDG_IDS, BLDG_DEFS } from "/DM_IG/Javascript/Data/Buildings.js";
 import { INTERFACE_DEFS, INTERFACE_ID } from "/DM_IG/Javascript/Interface/Components.js";
-import { addComponent } from "/DM_IG/Javascript/Interface/UI.js";
+import { addComponent } from "/DM_IG/Javascript/Interface/Builders/UI.js";
 import { UPGR_DEFS } from "/DM_IG/Javascript/Data/Upgrades.js";
 
 /*
