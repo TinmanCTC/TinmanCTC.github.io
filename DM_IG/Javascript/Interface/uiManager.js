@@ -24,6 +24,7 @@ export class UIManager {
 	constructor()
 	{
 		this.elmnt = { };
+		this.elmnt.bldgs = [];
 		this.flags = {
 			money: false,
 			bits: false,
